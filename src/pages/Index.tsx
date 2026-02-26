@@ -13,9 +13,9 @@ import { simulateLiveSearch } from "@/lib/live-pulse-engine";
 import BrandSelector from "@/components/BrandSelector";
 import CsvUploader from "@/components/CsvUploader";
 import BriefCard from "@/components/BriefCard";
-import OpportunityRadar from "@/components/OpportunityRadar";
 import LivePulseStatusBar from "@/components/LivePulseStatusBar";
-import ExecutiveSummary from "@/components/ExecutiveSummary";
+import { OpportunityRadar } from "@/components/OpportunityRadar";
+import { ExecutiveSummary } from "@/components/ExecutiveSummary";
 import {
   Rocket,
   AlertTriangle,
