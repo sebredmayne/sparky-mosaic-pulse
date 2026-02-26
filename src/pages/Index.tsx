@@ -15,6 +15,7 @@ import CsvUploader from "@/components/CsvUploader";
 import BriefCard from "@/components/BriefCard";
 import OpportunityRadar from "@/components/OpportunityRadar";
 import LivePulseStatusBar from "@/components/LivePulseStatusBar";
+import ExecutiveSummary from "@/components/ExecutiveSummary";
 import {
   Rocket,
   AlertTriangle,
@@ -151,7 +152,7 @@ export default function Index() {
 
   const handleDownload = useCallback(() => {
     const data = result ?? liveResult;
-    if (!data || "rawSignals" in data) return; // Live result uses different report
+    if (!data || "rawSignals" in data) return;
     const md = generateMarkdownReport(data);
     const blob = new Blob([md], { type: "text/markdown" });
     const url = URL.createObjectURL(blob);
@@ -258,6 +259,7 @@ export default function Index() {
                     </div>
                   ) : (
                     <>
+                      {/* Stats bar */}
                       <div className="rounded-xl border border-border bg-card/80 backdrop-blur-md p-5">
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                           <StatPill
@@ -278,23 +280,33 @@ export default function Index() {
                         </div>
                       </div>
 
+                      {/* ── SECTION ORDER: 1. Executive Summary ── */}
                       <div>
-                        <h2 className="font-display text-xl font-bold text-foreground mb-2">
-                          Opportunity Radar
-                        </h2>
-                        <p className="text-sm text-muted-foreground mb-4">
-                          Friction vs Competition — Blue Ocean bubbles glow.
-                        </p>
+                        <StepHeader
+                          number={3}
+                          title="Executive Summary"
+                          subtitle="Dynamic 3-point brief from top-scoring signal"
+                        />
+                        <ExecutiveSummary briefs={liveResult.briefs} brand={liveResult.brand} />
+                      </div>
+
+                      {/* ── SECTION ORDER: 2. Opportunity Radar ── */}
+                      <div>
+                        <StepHeader
+                          number={4}
+                          title="Opportunity Radar"
+                          subtitle="Friction vs Competition — Blue Ocean bubbles glow"
+                        />
                         <OpportunityRadar briefs={liveResult.briefs} brand={liveResult.brand} />
                       </div>
 
+                      {/* ── SECTION ORDER: 3. Product Recommendation Cards ── */}
                       <div>
-                        <h2 className="font-display text-xl font-bold text-foreground mb-2">
-                          Live Pulse Feed
-                        </h2>
-                        <p className="text-sm text-muted-foreground mb-4">
-                          {liveResult.briefs.length} opportunities · Expand Evidence for source snippet
-                        </p>
+                        <StepHeader
+                          number={5}
+                          title="Product Recommendations"
+                          subtitle={`${liveResult.briefs.length} opportunities · Expand Evidence for source snippet`}
+                        />
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                           {liveResult.briefs.map((brief, i) => (
                             <BriefCard
@@ -378,6 +390,27 @@ export default function Index() {
                       </button>
                     </div>
 
+                    {/* ── SECTION ORDER: 1. Executive Summary ── */}
+                    <div>
+                      <StepHeader
+                        number={3}
+                        title="Executive Summary"
+                        subtitle="Dynamic 3-point brief from top-scoring signal"
+                      />
+                      <ExecutiveSummary briefs={result.briefs} brand={result.brand} />
+                    </div>
+
+                    {/* ── SECTION ORDER: 2. Opportunity Radar ── */}
+                    <div>
+                      <StepHeader
+                        number={4}
+                        title="Opportunity Radar"
+                        subtitle="Friction vs Competition — Blue Ocean bubbles glow"
+                      />
+                      <OpportunityRadar briefs={result.briefs} brand={result.brand} />
+                    </div>
+
+                    {/* ── SECTION ORDER: 3. Product Recommendation Cards ── */}
                     {LANES.map((lane) => (
                       <SwimLane
                         key={lane.id}
@@ -426,7 +459,7 @@ export default function Index() {
                       </div>
                     )}
 
-                    <ExecutiveSummary result={result} />
+                    <LegacyExecutiveSummary result={result} />
                   </>
                 )}
               </section>
@@ -533,7 +566,8 @@ function StatPill({
   );
 }
 
-function ExecutiveSummary({ result }: { result: AnalysisResult }) {
+/* Legacy full audit-grade executive summary — kept for Historical tab bottom */
+function LegacyExecutiveSummary({ result }: { result: AnalysisResult }) {
   const summary = generateExecutiveSummary(result);
 
   return (
