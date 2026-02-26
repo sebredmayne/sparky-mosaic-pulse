@@ -317,12 +317,12 @@ export const BRAND_LOGIC: Record<BrandName, BrandLogic> = {
   },
 };
 
-/** Pre-loaded Mosaic SKU map: white-space labels we already have (pains + exploratory) per brand. */
+/** Pre-loaded Mosaic SKU map: white-space labels we already have in market (regular pains only).
+ * Exploratory pains are excluded so they classify as "Blue Ocean" until validated. */
 export function getMosaicSkus(brand: BrandName): Set<string> {
   const logic = BRAND_LOGIC[brand];
   const set = new Set<string>();
   for (const k of Object.keys(logic.pains)) set.add(k);
-  for (const k of Object.keys(logic.exploratoryPains)) set.add(k);
   return set;
 }
 

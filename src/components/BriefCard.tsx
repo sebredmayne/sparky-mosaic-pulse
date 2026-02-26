@@ -49,7 +49,7 @@ export default function BriefCard({ brief, brand, index, showEvidenceAndDraft }:
     a.href = url;
     a.download = `${brief.dynamicName.replace(/\s+/g, "_")}_Brief.md`;
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   return (

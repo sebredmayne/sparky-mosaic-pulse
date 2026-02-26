@@ -8,7 +8,6 @@ import {
   runLivePulseAnalysis,
   generateExecutiveSummary,
   generateMarkdownReport,
-  type LiveSignalInput,
 } from "@/lib/npd-engine";
 import { simulateLiveSearch } from "@/lib/live-pulse-engine";
 import BrandSelector from "@/components/BrandSelector";
@@ -126,6 +125,7 @@ export default function Index() {
 
   const handleAnalyze = useCallback(() => {
     if (!selectedBrand || csvRows.length === 0) return;
+    setLiveResult(null);
     setIsAnalyzing(true);
     setTimeout(() => {
       const res = runAnalysis(selectedBrand, csvRows);
@@ -139,9 +139,10 @@ export default function Index() {
     if (!selectedBrand) return;
     setIsLiveScanning(true);
     setLiveResult(null);
+    setResult(null);
     try {
       const signals = await simulateLiveSearch(selectedBrand);
-      const res = runLivePulseAnalysis(selectedBrand, signals as LiveSignalInput[]);
+      const res = runLivePulseAnalysis(selectedBrand, signals);
       setLiveResult(res);
     } finally {
       setIsLiveScanning(false);
@@ -158,7 +159,7 @@ export default function Index() {
     a.href = url;
     a.download = `${data.brand.replace(/\s+/g, "_")}_NPD_Report.md`;
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }, [result, liveResult]);
 
   const { laneMap, lowPriority } = useMemo(() => {
