@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    --primary: 220 25% 10%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 220 15% 92%;
+    --secondary-foreground: 220 25% 10%;
+
+    --muted: 220 15% 94%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 220 15% 92%;
+    --accent-foreground: 220 25% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 220 25% 10%;
+
+    --radius: 0.75rem;
+
+    /* Brand Colors */
+    --brand-mm: 174 62% 40%;
+    --brand-mm-light: 174 50% 95%;
+    --brand-mm-fg: 0 0% 100%;
+
+    --brand-bw: 340 65% 55%;
+    --brand-bw-light: 340 50% 96%;
+    --brand-bw-fg: 0 0% 100%;
+
+    --brand-lj: 38 80% 55%;
+    --brand-lj-light: 38 60% 95%;
+    --brand-lj-fg: 0 0% 100%;
+
+    /* Accent for CTA */
+    --cta: 250 65% 55%;
+    --cta-foreground: 0 0% 100%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  .dark {
+    --background: 220 25% 6%;
+    --foreground: 220 15% 92%;
+    --card: 220 25% 9%;
+    --card-foreground: 220 15% 92%;
+    --popover: 220 25% 9%;
+    --popover-foreground: 220 15% 92%;
+    --primary: 220 15% 92%;
+    --primary-foreground: 220 25% 6%;
+    --secondary: 220 20% 15%;
+    --secondary-foreground: 220 15% 92%;
+    --muted: 220 20% 15%;
+    --muted-foreground: 220 10% 55%;
+    --accent: 220 20% 15%;
+    --accent-foreground: 220 15% 92%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 220 15% 80%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .brand-mm {
+    background-color: hsl(var(--brand-mm));
+    color: hsl(var(--brand-mm-fg));
+  }
+  .brand-bw {
+    background-color: hsl(var(--brand-bw));
+    color: hsl(var(--brand-bw-fg));
+  }
+  .brand-lj {
+    background-color: hsl(var(--brand-lj));
+    color: hsl(var(--brand-lj-fg));
+  }
+  .brand-mm-light {
+    background-color: hsl(var(--brand-mm-light));
+  }
+  .brand-bw-light {
+    background-color: hsl(var(--brand-bw-light));
+  }
+  .brand-lj-light {
+    background-color: hsl(var(--brand-lj-light));
+  }
+}
