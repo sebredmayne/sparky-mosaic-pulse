@@ -15,7 +15,7 @@ import CsvUploader from "@/components/CsvUploader";
 import BriefCard from "@/components/BriefCard";
 import LivePulseStatusBar from "@/components/LivePulseStatusBar";
 import { OpportunityRadar } from "@/components/OpportunityRadar";
-import { ExecutiveSummary } from "@/components/ExecutiveSummary";
+import ExecutiveSummary from "@/components/ExecutiveSummary";
 import {
   Rocket,
   AlertTriangle,
